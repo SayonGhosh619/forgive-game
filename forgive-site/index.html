@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forgive Me ❤️</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #ffe6eb;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+    }
+    h1 {
+      color: #ff4d6d;
+    }
+    button {
+      margin: 15px;
+      padding: 15px 30px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #forgive {
+      background-color: #ff80aa;
+      color: white;
+    }
+    #noforgive {
+      background-color: #999;
+      color: white;
+    }
+    #message {
+      margin-top: 30px;
+      font-size: 24px;
+      color: #ff3385;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Will you forgive me? 🥺❤️</h1>
+  <div>
+    <button id="forgive">Forgive 💖</button>
+    <button id="noforgive">No forgive 😤</button>
+  </div>
+  <div id="message">Yay! I knew you’d forgive me 💕 You’re my favorite person 😘</div>
+
+  <script>
+    let forgiveBtn = document.getElementById('forgive');
+    let noForgiveBtn = document.getElementById('noforgive');
+    let message = document.getElementById('message');
+
+    let clicks = 0;
+
+    noForgiveBtn.addEventListener('click', () => {
+      clicks++;
+      forgiveBtn.style.transform = `scale(${1 + clicks * 0.3})`;
+      if (clicks >= 3) {
+        noForgiveBtn.style.display = 'none';
+      }
+    });
+
+    forgiveBtn.addEventListener('click', () => {
+      message.style.display = 'block';
+      forgiveBtn.style.display = 'none';
+      noForgiveBtn.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
